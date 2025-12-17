@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://b5kcuyy3oe42a"]
+
+[ext_resource type="PackedScene" uid="uid://c85phb7m8hmyg" path="res://assets/enviroment/graveyard/scenes/levels/zombie/breathing_idle_zombie_animated.glb" id="1_20tgs"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_f8tu6"]
+
+[node name="Enemy" type="CharacterBody3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_f8tu6")
+
+[node name="Sketchfab_Scene" parent="." instance=ExtResource("1_20tgs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03716302, 0)
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]

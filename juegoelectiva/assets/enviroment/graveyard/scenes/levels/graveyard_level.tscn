@@ -1,0 +1,48 @@
+[gd_scene load_steps=8 format=3 uid="uid://cgh7qbt4e6ngi"]
+
+[ext_resource type="PackedScene" uid="uid://b2fjn8piyasvl" path="res://assets/enviroment/graveyard/scary_cemetery.glb" id="1_tb4fk"]
+[ext_resource type="PackedScene" uid="uid://c2ssj6lhqfmx6" path="res://assets/enviroment/graveyard/scenes/levels/player.tscn" id="2_adr0w"]
+[ext_resource type="Script" uid="uid://dd5adjk2q6md8" path="res://assets/enviroment/graveyard/scenes/levels/camera_3d.gd" id="2_xjpju"]
+
+[sub_resource type="Environment" id="Environment_adr0w"]
+fog_enabled = true
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_xjpju"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tb4fk"]
+size = Vector3(100, 0, 100)
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_xjpju"]
+geometry_parsed_geometry_type = 1
+agent_height = 1.8
+agent_radius = 0.4
+
+[node name="GraveyardLevel" type="Node3D"]
+
+[node name="Sketchfab_Scene" parent="." instance=ExtResource("1_tb4fk")]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 183.76578, -23.903873, -16.619354)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.87731105, -0.39944082, 0.26603073, 0.4592291, -0.53768826, 0.70710677, -0.1394057, 0.74252164, 0.65515465, 23.146202, 96.87757, 33.772675)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_adr0w")
+
+[node name="Ground" type="StaticBody3D" parent="."]
+physics_material_override = SubResource("PhysicsMaterial_xjpju")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.5219917, 0)
+shape = SubResource("BoxShape3D_tb4fk")
+
+[node name="Player" parent="." instance=ExtResource("2_adr0w")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14354467, 1.2667313, -19.039888)
+
+[node name="Camera3D" type="Camera3D" parent="." node_paths=PackedStringArray("target")]
+transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 8, 8)
+current = true
+script = ExtResource("2_xjpju")
+target = NodePath("../Player")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavigationMesh_xjpju")
